@@ -1,0 +1,46 @@
+❓ Question: who eats fish
+
+[DEBUG] GPT generated SQL:
+ SELECT A.name
+FROM FoodSources FS
+JOIN Animals A ON FS.predator_id = A.animal_id
+WHERE FS.prey_id IN (SELECT animal_id FROM Animals WHERE LOWER(name) = LOWER('fish'));
+
+🐠 Stork eats fish.
+
+❓ Question: who eats mouse
+
+[DEBUG] GPT generated SQL:
+ SELECT a.name
+FROM FoodSources fs
+JOIN Animals a ON fs.predator_id = a.animal_id
+WHERE fs.prey_id = (SELECT animal_id FROM Animals WHERE LOWER(name) = LOWER('mouse'));
+
+🐍 Snake and Lizard eat mouse.
+
+❓ Question: how many pandas are there
+
+[DEBUG] GPT generated SQL:
+ SELECT quantity FROM Animals WHERE LOWER(name) = LOWER('panda');
+
+🐼 There are 3 pandas.
+
+❓ Question: what do pandas eat
+
+[DEBUG] GPT generated SQL:
+ SELECT p.name 
+FROM FoodSources fs
+JOIN Animals a ON fs.predator_id = a.animal_id
+JOIN Plants p ON fs.plant_id = p.plant_id
+WHERE LOWER(a.name) = LOWER('panda');
+
+🐼 Pandas eat Bamboo.
+
+❓ Question: how much bamboo is there
+
+[DEBUG] GPT generated SQL:
+ SELECT quantity FROM Plants WHERE LOWER(name) = LOWER('bamboo');
+
+🌱 There are 7 bamboo in the zoo database.
+
+❓ Question: 
